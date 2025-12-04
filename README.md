@@ -8,7 +8,10 @@ Node.js bindings for [Frida](https://frida.re).
 
 ## Depends
 
-- Node.js 8.x or newer
+- Node.js v20.x LTS (recommended for building from source)
+- nvm (Node Version Manager)
+- Python 3 (for build tooling)
+- Xcode Command Line Tools (macOS)
 
 ## Install
 
@@ -21,13 +24,33 @@ $ npm install frida
 Install from source:
 
 ```sh
+# Activate the frida virtual environment
+$ fridaenv
+
+# Use Node.js v20.x LTS (recommended for native module builds)
+$ nvm use 20.19.6
+
+# Configure and build
+$ ./configure
 $ make
+
+# Install dependencies
 $ npm install
 ```
+
+**Important**: If you encounter build errors or need to reconfigure:
+- Clean the build directory: `rm -rf build`
+- Reconfigure with the correct Node version active: `./configure`
+- The build system detects Node from your PATH, so ensure the correct version is active via `nvm use` before configuring
 
 Build for Electron:
 
 ```sh
+# Activate frida environment and use Node v20.x
+$ fridaenv
+$ nvm use 20.19.6
+
+# Configure for Electron and build
 $ ./configure --with-runtime=electron --with-target=27.0.0
 $ make
 $ npm install

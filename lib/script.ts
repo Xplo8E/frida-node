@@ -307,7 +307,7 @@ function inspectProxy() {
 }
 
 interface RpcController {
-    request(operation: string, params: any[], data: ArrayBuffer | null, cancellable?: Cancellable): Promise<any>;
+    request(operation: string, params: any[], data: Buffer | null, cancellable?: Cancellable): Promise<any>;
 }
 
 enum RpcOperation {

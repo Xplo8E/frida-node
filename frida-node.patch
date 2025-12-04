@@ -1,0 +1,26 @@
+diff --git a/lib/script.ts b/lib/script.ts
+index 226af04..97cbc2b 100644
+--- a/lib/script.ts
++++ b/lib/script.ts
+@@ -307,7 +307,7 @@ function inspectProxy() {
+ }
+ 
+ interface RpcController {
+-    request(operation: string, params: any[], data: ArrayBuffer | null, cancellable?: Cancellable): Promise<any>;
++    request(operation: string, params: any[], data: Buffer | null, cancellable?: Cancellable): Promise<any>;
+ }
+ 
+ enum RpcOperation {
+diff --git a/subprojects/frida-core.wrap b/subprojects/frida-core.wrap
+index 8c79d34..4676aef 100644
+--- a/subprojects/frida-core.wrap
++++ b/subprojects/frida-core.wrap
+@@ -1,6 +1,6 @@
+ [wrap-git]
+-url = https://github.com/frida/frida-core.git
+-revision = 16.7.11
++url = https://github.com/Xplo8E/frida-core.git
++revision = stable-16.7.11
+ depth = 1
+ 
+ [provide]
